@@ -20,5 +20,7 @@ The attraction ideas are based on [Incredible India’s Puducherry guide](https:
 - White Town photo: [iMahesh](https://commons.wikimedia.org/wiki/File:Streets_of_White_town,_Puducherry.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Puducherry Beach photo: [Mahima Bhargava](https://commons.wikimedia.org/wiki/File:Puducherry_Beach.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Pondicherry Beach waves GIF: [Karthik Easvur](https://commons.wikimedia.org/wiki/File:Wave_6_pondicherry.gif), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- Rock Beach photo: [Devanshi07](https://commons.wikimedia.org/wiki/File:Rock_Beach_in_Puducherry.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Sacred Heart Basilica photo: [Tapanmajumdar](https://commons.wikimedia.org/wiki/File:Sacred_Heart_of_Jesus_Basilica,_Pondicherry.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 The page displays attendees’ names and payment amounts. Anyone who can access a public GitHub Pages site can view those details.
