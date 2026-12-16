@@ -525,6 +525,154 @@
     }
     @media(prefers-reduced-motion:reduce){.trip-nav a{transition:none}}
 
+
+    /* OCEAN EDITION — unified coastal palette, sea imagery and stable navigation */
+    :root{
+      --ink:#eaf8f8;--muted:#b5d0d3;--sea:#4dc4c4;--sea-dark:#073e50;
+      --coral:#79d5d0;--cream:#062f40;--paper:rgba(8,57,72,.88);
+      --line:rgba(174,226,226,.2);--sand:#0b5363;--sun:transparent;--sky:#7ed8dc;
+    }
+    html{scroll-behavior:smooth;scroll-padding-top:132px}
+    body{
+      color:var(--ink);
+      background:#052e3e;
+      background-image:
+        linear-gradient(180deg,rgba(3,35,49,.93),rgba(5,54,69,.96) 42%,rgba(3,39,54,.98)),
+        url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=85");
+      background-attachment:fixed;background-size:cover;background-position:center;
+    }
+    .topbar{height:76px}
+    .brand{color:#efffff}.brand span{color:#79d5d0}
+    .toplink{color:#b7d8da}
+    .trip-nav{
+      position:sticky;top:8px;z-index:120;width:min(1080px,calc(100% - 36px));
+      display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;
+      margin:0 auto 22px;padding:8px;border:1px solid rgba(169,232,231,.32);
+      border-radius:18px;background:rgba(3,43,58,.94);color:#eaffff;
+      box-shadow:0 12px 35px rgba(0,12,20,.32);backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);overflow:visible;white-space:normal;
+    }
+    .trip-nav a{
+      min-width:0;min-height:42px;padding:9px 7px;display:flex;align-items:center;
+      justify-content:center;text-align:center;border-radius:11px;text-decoration:none;
+      color:#c4e1e2;font-size:clamp(.68rem,.9vw,.82rem);font-weight:750;
+      line-height:1.2;white-space:normal;transition:background .22s,color .22s,transform .22s;
+    }
+    .trip-nav a:hover,.trip-nav a:focus-visible{background:rgba(90,205,202,.16);color:#fff;outline:2px solid #70d6d1;outline-offset:1px}
+    .trip-nav a.active{background:linear-gradient(135deg,#167f8b,#35aaa9);color:#fff;box-shadow:0 5px 16px rgba(28,160,163,.25)}
+    section[id],#journey{scroll-margin-top:132px}
+    .hero{
+      min-height:610px;padding:clamp(35px,7vw,88px);border:1px solid rgba(166,229,230,.2);
+      border-radius:26px;display:flex;align-items:center;isolation:isolate;overflow:hidden;
+      background:
+        linear-gradient(90deg,rgba(2,29,43,.88) 0%,rgba(2,42,55,.68) 48%,rgba(3,54,67,.18) 100%),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=90") center/cover no-repeat;
+      box-shadow:0 24px 70px rgba(0,12,22,.38);
+    }
+    .hero:before{content:"";position:absolute;z-index:0;inset:auto -5% -55px -5%;width:110%;height:150px;border-radius:48% 52% 0 0;background:rgba(69,194,195,.19);filter:blur(2px);animation:sea-swell 8s ease-in-out infinite alternate}
+    .hero:after{content:"";position:absolute;z-index:0;left:-8%;right:-8%;bottom:-82px;height:170px;border-top:2px solid rgba(190,250,246,.36);border-radius:50%;box-shadow:0 -13px 0 -11px rgba(190,250,246,.24),0 -27px 0 -24px rgba(190,250,246,.2);animation:sea-swell 10s ease-in-out infinite alternate-reverse}
+    .hero-copy{z-index:2;max-width:630px}
+    .hero .eyebrow{color:#9ce8e4}
+    .hero h1{color:#f2ffff;text-shadow:0 4px 25px rgba(0,0,0,.24)}
+    .hero h1 em{color:#83e2dc}
+    .hero-intro{color:#e1f5f3}
+    .date-pill,.countdown-strip strong{background:rgba(2,45,58,.72);border:1px solid rgba(186,244,238,.34);color:#eaffff;backdrop-filter:blur(10px)}
+    .date-pill b{background:#7ce0d7}
+    .countdown-strip{color:#d8f5f1}
+    .hero-sun,.hero-sun-rays,.hero-sparkles,.hero-stamp,.illustration{display:none!important}
+    .quickfacts,.train-card,.place,.spotlight,.quote-card,.person-card,.villa-card,.video-card,.budget-overview,.budget-chart-card,.collection-meter,.summary-tile{
+      color:var(--ink);background:rgba(7,54,69,.88);border:1px solid rgba(169,225,226,.2);
+      box-shadow:0 14px 38px rgba(0,15,24,.2);backdrop-filter:blur(10px);
+    }
+    .quickfacts{border-radius:18px;margin-top:-24px;position:relative;z-index:3}
+    .fact{border-color:rgba(169,225,226,.18)}
+    .fact-label,.fact-note,.section-head p,.train-foot,.day p,.place p,.spotlight p,.person-meta,.group-note,.budget-sub,.budget-footnote,.video-caption span{color:#b6d2d5}
+    .fact-value,.train-name,.day h3,.place h3,.spotlight h4,.video-caption strong{color:#f0ffff}
+    section{padding:82px 0}
+    #journey,.plan-section,.budget-section,.quote-section,.gallery,.group-block{
+      position:relative;isolation:isolate;border:1px solid rgba(169,225,226,.14);
+      border-radius:28px;margin-top:34px;margin-bottom:34px;overflow:hidden;
+      background-size:cover;background-position:center;
+    }
+    #journey{background-image:linear-gradient(135deg,rgba(4,48,64,.92),rgba(6,73,84,.87)),url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=80")}
+    .plan-section{background-image:linear-gradient(135deg,rgba(4,49,64,.93),rgba(7,70,83,.9)),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=80")}
+    .budget-section{background-image:linear-gradient(135deg,rgba(4,45,61,.95),rgba(8,67,79,.94)),url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=80")}
+    .quote-section{background-image:linear-gradient(135deg,rgba(3,43,59,.93),rgba(5,67,79,.9)),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=80")}
+    .gallery{background-image:linear-gradient(135deg,rgba(4,44,58,.95),rgba(5,62,76,.92)),url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=80")}
+    #group{background:linear-gradient(135deg,rgba(4,49,65,.94),rgba(6,73,83,.9));border-radius:26px;padding:58px 28px}
+    .section-head h2{color:#f0ffff}
+    .section-head h2:after{background:linear-gradient(90deg,#57c9c7,#a4eeea)}
+    .train-card{background:rgba(4,52,68,.9);border-color:rgba(172,229,227,.22)}
+    .train-card:before{background:linear-gradient(90deg,#58c9c6,#b3f3e8)}
+    .train-card:after{border-color:rgba(183,235,230,.18);box-shadow:0 0 0 15px rgba(6,74,85,.2),0 0 0 16px rgba(183,235,230,.14),0 0 0 31px rgba(6,74,85,.16),0 0 0 32px rgba(183,235,230,.12)}
+    .train-no,.depart-item,.depart-item:nth-child(2),.train-card:nth-child(2) .train-no,.train-card:nth-child(2) .depart-item:first-child{background:rgba(74,173,177,.16);color:#e8ffff}
+    .depart-item b,.train-card:nth-child(2) .depart-item b{color:#a7efea}
+    .route{border-color:rgba(177,229,227,.2)}
+    .route-line{background:linear-gradient(90deg,#5bc9c5,#a5f1e8)}
+    .route-line:after{color:#9cece5}
+    .timeline:before{background:rgba(161,227,222,.38)}
+    .day:before{background:#6dd5cf;box-shadow:0 0 0 4px rgba(74,177,178,.18)}
+    .day-date{background:rgba(82,188,185,.18);color:#a8f0e9}
+    .stay-card,.villa-card{background:linear-gradient(135deg,#06495b,#087b83);border:1px solid rgba(178,242,235,.25)}
+    .stay-card p,.villa-tagline,.villa-note{color:#c5e9e7}
+    .place,.spotlight{background:rgba(5,55,70,.9)}
+    .place-no,.quote-index{color:#86e1d9}
+    .spotlight-icon,.person-initial{background:rgba(90,195,190,.2);color:#d9ffff}
+    .person-card{border-left-color:#61c9c1}
+    .person-card:nth-child(3n+2),.person-card:nth-child(3n){border-left-color:#8fded5}
+    .person-amount,.person-amount.missing{color:#a9ece5}
+    .group-summary .summary-tile{background:rgba(7,60,75,.92)}
+    .summary-tile b{color:#a8eee7}
+    .collection-meter{background:rgba(4,48,64,.94)}
+    .collection-track{background:rgba(175,226,224,.18)}
+    .collection-track span{background:linear-gradient(90deg,#2ca6a8,#8de3d8)}
+    .budget-total,.budget-per-person strong,.budget-list strong,.chart-total-row strong{color:#b0f1e9}
+    .budget-list>div{border-color:rgba(170,225,222,.17)}
+    .budget-list span,.budget-per-person span,.budget-kicker{color:#b8d7d8}
+    .chart-heading h3{color:#f1ffff}
+    .chart-select-label{color:#c0dfe0}
+    .chart-select-label select{background:#0a5060;color:#efffff;border:1px solid rgba(178,231,228,.3)}
+    .budget-chart-card svg text{fill:#d5eeee!important}
+    .budget-chart-card svg rect:first-child{fill:#0a4354!important}
+    .quote-card,.quote-card:nth-child(2),.quote-card:nth-child(3){background:rgba(5,58,73,.9);border-color:rgba(170,228,225,.2)}
+    .quote-card blockquote,.quote-by{color:#e6ffff}
+    .video-card{background:rgba(4,49,64,.92)}
+    .video-card video{background:#031f2c}
+    .villa-contact{border-color:rgba(187,239,232,.28)}
+    .villa-contact small,.villa-card .eyebrow{color:#a8e8df}
+    .map-link{background:#75d9d0;color:#073d4b!important}
+    .closing-box{position:relative;overflow:hidden;background:linear-gradient(120deg,#06485b,#0b7580);border:1px solid rgba(176,235,230,.24);color:#efffff}
+    .closing-box h2,.closing-date{color:#efffff}.closing-box p{color:#c4e5e4}
+    footer{border-color:rgba(174,226,226,.2);color:#a8c9cc}.footer-mark{color:#eaffff}
+    .ocean-break{height:190px;margin:18px 0;position:relative;overflow:hidden;border-radius:22px;background:#075269 url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=85") center 55%/cover no-repeat}
+    .ocean-break:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,36,51,.72),rgba(3,71,83,.18),rgba(2,36,51,.7));animation:water-shift 12s ease-in-out infinite alternate}
+    .ocean-break:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-80px;height:140px;border:2px solid rgba(195,250,244,.38);border-radius:50%;box-shadow:0 -14px 0 -12px rgba(195,250,244,.24),0 -29px 0 -26px rgba(195,250,244,.18);animation:sea-swell 8s ease-in-out infinite alternate}
+    .ocean-break span{z-index:2;color:#fff}
+    .scroll-progress{height:4px;background:linear-gradient(90deg,#3bb8b8,#9bf0e5,#3a9bb0)}
+    .back-top{background:#087b83;border:1px solid rgba(191,246,239,.35);box-shadow:0 8px 24px rgba(0,15,25,.35)}
+    .reveal,.reveal-child{will-change:opacity,transform}
+    @keyframes sea-swell{from{transform:translate3d(-2%,0,0) scaleY(.82)}to{transform:translate3d(2%,0,0) scaleY(1.15)}}
+    @keyframes water-shift{from{background-position:0 0}to{background-position:100% 0}}
+    @media(max-width:760px){
+      html{scroll-padding-top:146px}
+      section[id],#journey{scroll-margin-top:146px}
+      .topbar{height:66px}
+      .trip-nav{top:5px;width:calc(100% - 20px);grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;border-radius:15px;margin-bottom:16px}
+      .trip-nav a{min-height:39px;padding:7px 3px;font-size:.68rem;border-radius:9px}
+      .hero{min-height:590px;padding:38px 25px;border-radius:19px;background-position:58% center}
+      .quickfacts{margin-top:-18px}
+      #journey,#group{padding:48px 17px;margin-top:24px;margin-bottom:24px;border-radius:20px}
+      .plan-section,.budget-section,.quote-section,.gallery{border-radius:20px;margin-top:24px;margin-bottom:24px}
+      .ocean-break{height:145px;border-radius:16px}
+      .closing-box{background:linear-gradient(120deg,#06485b,#0b7580)}
+    }
+    @media(max-width:370px){.trip-nav{width:calc(100% - 14px);gap:4px}.trip-nav a{font-size:.63rem;min-height:36px}}
+    @media(prefers-reduced-motion:reduce){
+      .hero:before,.hero:after,.ocean-break:before,.ocean-break:after{animation:none!important}
+      .hero .date-pill{animation:none!important}
+      .reveal,.reveal-child{opacity:1;transform:none;transition:none}
+    }
+
   </style>
 </head>
 <body>
@@ -538,7 +686,7 @@
   </nav>
   <main id="top">
     <div class="wrap">
-      <section class="hero" aria-labelledby="hero-title"><div class="hero-sun" aria-hidden="true"></div><div class="hero-sun-rays" aria-hidden="true"></div><div class="hero-sparkles" aria-hidden="true"><i style="--x:52%;--y:28%;--w:32px;--t:2.2s;--d:-.2s"></i><i style="--x:65%;--y:46%;--w:48px;--t:3.1s;--d:-1.4s"></i><i style="--x:82%;--y:34%;--w:24px;--t:2.7s;--d:-.8s"></i><i style="--x:39%;--y:58%;--w:38px;--t:3.5s;--d:-2s"></i><i style="--x:73%;--y:70%;--w:54px;--t:2.9s;--d:-.5s"></i><i style="--x:91%;--y:57%;--w:30px;--t:3.8s;--d:-2.5s"></i></div>
+      <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <div class="eyebrow">A little escape with your favourite people</div>
           <h1 id="hero-title">Pondy,<br><em>together.</em></h1>
@@ -546,21 +694,6 @@
           <div class="date-pill"><b></b> 2 days in Pondy · 19–20 Dec 2026</div>
           
           <div class="countdown-strip"><span>THE ADVENTURE BEGINS IN</span><strong id="tripCountdown" aria-live="off">Loading countdown…</strong></div>
-        </div>
-        <div class="hero-stamp" aria-label="Two days in Pondicherry">2 days<br>in Pondy<small>with friends</small></div>
-        <div class="illustration" aria-hidden="true">
-          <svg viewBox="0 0 680 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 352c92-29 153-8 229 11 91 23 146-15 229-16 83-1 145 29 222 1v172H0V352Z" fill="#327f83" opacity=".75"/>
-            <path d="M0 393c107-31 160 27 260 18 103-9 161-40 245-26 74 12 117 42 175 22v113H0V393Z" fill="#1f6c75" opacity=".74"/>
-            <path d="M0 443c90-25 167 9 246 10 101 2 161-25 242-13 81 12 124 32 192 14v66H0v-77Z" fill="#155d67" opacity=".84"/>
-            <path d="M187 349V206l26-30 27 30v142M220 349V244l37-42 38 42v105M294 349V218l28-33 29 33v131M355 349V260l44-49 45 49v89M441 349V229l33-39 33 39v120" fill="#faf6e9" opacity=".83"/>
-            <path d="M202 235h22m-22 25h22m39 12h25m-25 25h25m-25 25h25m48-82h20m-20 27h20m38 21h37m-37 25h37m-37 24h37m-9-92h22m-22 27h22" stroke="#c5bfae" stroke-width="4" stroke-linecap="round"/>
-            <path d="M75 349c21-100 34-174 31-257m0 94c-28-26-40-52-39-77 27 9 44 31 43 70m-6-36c20-32 39-48 62-53-1 30-22 55-57 72m-32-6c-28-16-41-35-45-59 25 3 44 18 54 44m-6-49c7-30 22-48 43-60 8 27-1 50-28 73" fill="#397e65"/>
-            <path d="M533 348c18-79 25-138 21-203m0 73c-21-20-30-40-28-59 20 7 32 24 31 53m-4-27c16-24 30-36 47-40-1 22-17 42-43 54m-24-4c-21-12-31-26-34-44 18 2 33 13 40 33m-4-36c5-22 16-36 32-45 6 20-1 37-21 55" fill="#397e65"/>
-            <path d="M0 349h680" stroke="#e8dfcc" stroke-width="2" opacity=".7"/>
-            <path d="M0 404c54-16 88-18 140-12m334-4c56-7 116-1 206 17M0 464c61-10 107-6 169 6m344-19c59-4 108 5 167 17" stroke="#d9e8d9" stroke-width="2" stroke-linecap="round" opacity=".48"/>
-            <circle cx="570" cy="124" r="31" fill="#f8edcf" opacity=".9"/>
-          </svg>
         </div>
       </section>
       <div class="quickfacts" aria-label="Trip summary">
@@ -586,7 +719,7 @@
         <aside class="villa-card"><div class="villa-main"><div class="villa-mark" aria-hidden="true">GS</div><div class="eyebrow">Our two-day Pondy stay · 19—20 December</div><h3>New Golden Sparrow<br>Home Stay</h3><div class="villa-tagline">A dreamland of luxury & comfort</div><div class="villa-features"><span>Private villa · entire place</span><span>Outdoor swimming pool</span><span>Free private parking</span></div></div><div class="villa-contact"><small>Villa contact</small><a id="villaPhone1" href="tel:+918778259460">+91 87782 59460</a><a id="villaPhone2" href="tel:+919944539113">+91 99445 39113</a><div class="villa-note">Two days in Pondy · friends together</div><a class="map-link" id="villaMap" href="https://maps.app.goo.gl/C44xxSeQbFYPLERh9" target="_blank" rel="noopener noreferrer" aria-label="Open New Golden Sparrow Home Stay in Google Maps">⌖ Open in Google Maps ↗</a></div></aside></div>
       </div>
     </section>
-    <div class="ocean-break" aria-label="Ocean waves and sunlight"><span>Let the sea set the pace</span></div>
+    <div class="ocean-break" aria-label="Ocean waves"><span>Let the sea set the pace</span></div>
     <section id="budget" class="budget-section">
       <div class="wrap"><div class="section-head"><div><div class="eyebrow">Plan the spend</div><h2>Trip budget,<br>at a glance.</h2></div><p>A simple group estimate for food, drinks, travel and the villa. Change the chart view to compare the split.</p></div>
         <div class="budget-layout">
@@ -643,11 +776,11 @@
         <article class="quote-card"><div class="quote-index">04 · THE MEMORY</div><blockquote>Collect moments together; the photographs will follow.</blockquote><div class="quote-by">A Pondy crew thought</div></article>
       </div>
     </div></section>
-    <div class="ocean-break" aria-label="Sunlit ocean waves"><span>Sun, sand &amp; unforgettable stories</span></div>
+    <div class="ocean-break" aria-label="Ocean waves"><span>Salt air &amp; unforgettable stories</span></div>
     <section class="gallery" id="gallery"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A preview of our stay</div><h2>New Golden Sparrow<br>Home Stay.</h2></div><p>Take a look at the villa where our Pondy crew will stay together.</p></div>
       <div class="video-card"><video controls preload="metadata" playsinline aria-label="Video preview of New Golden Sparrow Home Stay in Pondicherry"><source src="media/pondy-trip-video.mp4" type="video/mp4">Your browser does not support MP4 video playback.</video><div class="video-caption"><strong>New Golden Sparrow Home Stay</strong><span>Villa preview · Pondicherry</span></div></div>
     </div></section>
-    <div class="wrap closing"><div class="closing-box"><div><div class="eyebrow">Save the date · Tell the group</div><h2>Two days. Great friends. Sea air.</h2><p>Two days in Pondy · 19–20 December 2026 · Chennai train travel on 18 & 20 Dec</p></div><div class="closing-date">See you by the sea&nbsp; ☼</div></div></div>
+    <div class="wrap closing"><div class="closing-box"><div><div class="eyebrow">Save the date · Tell the group</div><h2>Two days. Great friends. Sea air.</h2><p>Two days in Pondy · 19–20 December 2026 · Chennai train travel on 18 & 20 Dec</p></div><div class="closing-date">See you by the sea&nbsp; 🌊</div></div></div>
   </main>
   <footer class="wrap"><span class="footer-mark">pondy.together</span><span>Two days by the sea · December 2026</span></footer>
   <a class="back-top" href="#top" aria-label="Back to top">↑</a>
@@ -856,37 +989,49 @@
         if (!target) return;
         event.preventDefault();
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const offset = window.innerWidth <= 760 ? 112 : 86;
+        const navHeight = document.querySelector(".trip-nav")?.getBoundingClientRect().height || 0;
+        const offset = navHeight + 24;
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
         if (history.replaceState) history.replaceState(null, "", link.getAttribute("href"));
       });
     });
-    if ("IntersectionObserver" in window) {
-      const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
-        });
-      }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
-      navSections.forEach((section) => navObserver.observe(section));
-
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const cards = document.querySelectorAll(".train-card,.day,.place,.inspo-tile,.spotlight,.person-card,.quote-card,.video-card,.summary-tile");
-        cards.forEach((card, index) => {
-          card.classList.add("reveal-child");
-          card.style.transitionDelay = (index % 4) * 75 + "ms";
-        });
-        const cardObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        cards.forEach((card) => cardObserver.observe(card));
+    // Keep the active tab aligned with the section actually occupying the page.
+    const updateActiveNav = () => {
+      const navHeight = document.querySelector(".trip-nav")?.getBoundingClientRect().height || 0;
+      const marker = window.scrollY + navHeight + 34;
+      let current = navSections[0];
+      for (const section of navSections) {
+        if (section.getBoundingClientRect().top + window.scrollY <= marker) current = section;
+        else break;
       }
+      navLinks.forEach((link) => {
+        const active = link.getAttribute("href") === "#" + (current?.id || "");
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    window.addEventListener("resize", updateActiveNav);
+    updateActiveNav();
+
+    // Reveal cards without tying navigation state to observer callback timing.
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const cards = document.querySelectorAll(".train-card,.day,.place,.inspo-tile,.spotlight,.person-card,.quote-card,.video-card,.summary-tile");
+      cards.forEach((card, index) => {
+        card.classList.add("reveal-child");
+        card.style.transitionDelay = (index % 4) * 55 + "ms";
+      });
+      const cardObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      cards.forEach((card) => cardObserver.observe(card));
     }
 
     const backTop = document.querySelector(".back-top");
