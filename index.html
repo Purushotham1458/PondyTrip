@@ -466,16 +466,43 @@
     @media(max-width:760px){.budget-layout{grid-template-columns:1fr}.budget-chart-card{min-height:390px}.chart-canvas-wrap{height:260px}.chart-heading{flex-wrap:wrap}.chart-select-label{margin-left:auto}}
     @media(max-width:430px){.budget-overview,.budget-chart-card{padding:20px}.chart-heading{display:grid}.chart-select-label{margin:0}.chart-select-label select{max-width:none;width:100%}.chart-canvas-wrap{height:235px}.budget-list>div{font-size:.79rem}}
 
+  
+    /* Contribution-first dashboard and reliable sticky navigation */
+    html{scroll-padding-top:112px}
+    section[id],#journey{scroll-margin-top:112px}
+    .trip-nav{position:sticky;top:8px;z-index:100;isolation:isolate;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+    .trip-nav a{flex:0 0 auto}
+    .trip-nav a.active{background:var(--sea-dark);color:#fff}
+    .collection-meter{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px 22px;margin:0 0 18px;box-shadow:0 12px 30px #24494b0b}
+    .collection-meter-top,.collection-meter-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+    .collection-meter-top>div{display:grid;gap:3px}.collection-label,.collection-target span{font-size:.64rem;letter-spacing:.13em;font-weight:800;color:var(--muted)}
+    .collection-meter-top strong{font:600 clamp(1.4rem,3vw,2rem) var(--serif);color:var(--sea-dark);font-variant-numeric:tabular-nums}
+    .collection-target{text-align:right}.collection-target strong{font:700 1.05rem var(--sans)}
+    .collection-track{height:17px;background:#f0e7e4;border-radius:99px;overflow:hidden;margin:16px 0 10px;box-shadow:inset 0 1px 3px #233b3818}
+    .collection-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#dc5b58 0%,#e5ad4c 48%,#4da56d 100%);transition:width .7s cubic-bezier(.2,.7,.2,1);position:relative}
+    .collection-track span:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff35,transparent 65%)}
+    .collection-meter-bottom{align-items:center;font-size:.76rem;color:var(--muted)}.collection-meter-bottom strong{color:var(--sea-dark);font-size:.82rem}
+    @media(max-width:760px){
+      html{scroll-padding-top:100px}
+      section[id],#journey{scroll-margin-top:100px}
+      .trip-nav{top:5px;width:calc(100% - 18px);max-width:none;justify-content:flex-start;overflow-x:auto;white-space:nowrap;scrollbar-width:none;border-radius:16px;padding:7px;gap:4px}
+      .trip-nav::-webkit-scrollbar{display:none}
+      .trip-nav a{padding:9px 11px;font-size:.7rem}
+      .collection-meter{padding:17px 16px}.collection-meter-top{align-items:flex-start}.collection-meter-bottom{align-items:flex-start}
+    }
+    @media(max-width:390px){.collection-meter-top strong{font-size:1.3rem}.collection-target span,.collection-label{font-size:.58rem}.collection-meter-bottom{font-size:.68rem}}
+    @media(prefers-reduced-motion:reduce){.collection-track span{transition:none}}
+
   </style>
 </head>
 <body>
   <header class="wrap topbar">
     <a class="brand" href="#top" aria-label="Pondy, Together home">pondy<span>.</span>together</a>
-    <a class="toplink" href="#group">Crew & villa details <span aria-hidden="true">↘</span></a>
+    <a class="toplink" href="#group">Contribution details <span aria-hidden="true">↘</span></a>
   </header>
 
   <nav class="trip-nav" aria-label="Trip sections">
-    <a href="#journey">🚆 Journey</a><a href="#itinerary">🗓 Itinerary</a><a href="#budget">₹ Budget</a><a href="#places">📍 Places</a><a href="#group">👥 Crew</a><a href="#gallery">🏡 Villa</a>
+    <a href="#journey">🚆 Journey</a><a href="#itinerary">🗓 Itinerary</a><a href="#budget">₹ Budget</a><a href="#places">📍 Places</a><a href="#group">💰 Contributions</a><a href="#gallery">🏡 Villa</a>
   </nav>
   <main id="top">
     <div class="wrap">
@@ -543,6 +570,16 @@
         </div>
       </div>
     </section>
+    <section id="group" class="wrap"><div class="section-head"><div><div class="eyebrow">Group collection</div><h2>Contributions &amp; crew.</h2></div><p>Track the money collected against the full trip budget, then check each friend’s listed contribution.</p></div>
+      <div class="collection-meter" aria-label="Contribution collection progress">
+        <div class="collection-meter-top"><div><span class="collection-label">TOTAL CONTRIBUTED</span><strong id="collectionAmount">₹0</strong></div><div class="collection-target"><span>TRIP BUDGET TARGET</span><strong>₹53,500</strong></div></div>
+        <div class="collection-track" role="progressbar" aria-label="Trip budget collected" aria-valuemin="0" aria-valuemax="53500" aria-valuenow="0" id="collectionProgress"><span id="collectionFill"></span></div>
+        <div class="collection-meter-bottom"><strong id="collectionPercent">0% collected</strong><span id="collectionRemaining">₹53,500 remaining</span></div>
+      </div>
+      <div class="group-summary"><div class="summary-tile"><b id="confirmedCount">—</b><span>Confirmed travellers</span></div><div class="summary-tile"><b id="listedTotal">—</b><span>Amounts listed</span></div><div class="summary-tile"><b id="missingAmounts">—</b><span>Amounts not shown</span></div></div>
+      <div class="people-grid" id="peopleGrid" aria-live="polite"></div>
+    </section>
+
     <section class="wrap" id="places"><div class="section-head"><div><div class="eyebrow">Pondy, beyond the postcard</div><h2>Sea air, pastel streets<br>& little discoveries.</h2></div><p>Save these spots for a slow stroll, a photo stop and a taste of Pondicherry’s coastal and French-colonial character.</p></div>
       <div class="inspo-grid">
         <figure class="inspo-tile"><img src="media/white-town-puducherry.jpg" alt="Tree-lined French-colonial street in White Town, Puducherry" loading="lazy"><figcaption class="inspo-caption"><strong>French Quarter · White Town</strong><span>Mustard walls, bougainvillea and quiet lanes.</span><span class="credit-line">Photo: <a href="https://commons.wikimedia.org/wiki/File:Streets_of_White_town,_Puducherry.jpg" target="_blank" rel="noopener">iMahesh / Wikimedia Commons</a> · CC BY-SA 4.0</span></figcaption></figure>
@@ -565,10 +602,7 @@
         <article class="spotlight"><div class="spotlight-icon" aria-hidden="true">⌁</div><h4>Villa pool & downtime</h4><p>Leave an unplanned hour for a swim, a snack and catching up with the whole crew.</p></article>
       </div>
     </section>
-    <section id="group" class="wrap"><div class="section-head"><div><div class="eyebrow">The Pondy crew</div><h2>19 friends, one coast.</h2></div><p>All 19 friends are on the list, with plenty of stories to bring home.</p></div>
-      <div class="group-summary"><div class="summary-tile"><b id="confirmedCount">—</b><span>Confirmed travellers</span></div><div class="summary-tile"><b id="listedTotal">—</b><span>Amounts listed</span></div><div class="summary-tile"><b id="missingAmounts">—</b><span>Amounts not shown</span></div></div>
-      <div class="people-grid" id="peopleGrid" aria-live="polite"></div>
-    </section>
+
     <section class="quote-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">The best part is doing it together</div><h2>Trips are happiness<br>shared with friends.</h2></div><p>Keep these little reminders close: the places are lovely, but the people beside you make the memories.</p></div>
       <div class="quote-grid">
         <article class="quote-card"><div class="quote-index">01 · FRIENDSHIP</div><blockquote>Friendship turns a place you visit into a story you keep.</blockquote><div class="quote-by">A Pondy crew thought</div></article>
@@ -680,6 +714,14 @@
       const total = listed.reduce((sum, member) => sum + member.paymentStatus, 0);
       document.getElementById("confirmedCount").textContent = confirmed.length;
       document.getElementById("listedTotal").textContent = money.format(total);
+      const budgetTarget = 53500;
+      const collectedPercent = Math.min(100, Math.round((total / budgetTarget) * 1000) / 10);
+      const remainingAmount = Math.max(0, budgetTarget - total);
+      document.getElementById("collectionAmount").textContent = money.format(total);
+      document.getElementById("collectionPercent").textContent = collectedPercent + "% collected";
+      document.getElementById("collectionRemaining").textContent = remainingAmount > 0 ? money.format(remainingAmount) + " remaining" : "Budget target reached";
+      document.getElementById("collectionFill").style.width = collectedPercent + "%";
+      document.getElementById("collectionProgress").setAttribute("aria-valuenow", String(total));
       document.getElementById("missingAmounts").textContent = members.length - listed.length;
 
       for (const member of members) {
@@ -775,6 +817,19 @@
 
     const navLinks = [...document.querySelectorAll(".trip-nav a")];
     const navSections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    // Handle section navigation with a consistent offset beneath the sticky pill.
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const offset = window.innerWidth <= 760 ? 100 : 112;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
+        if (history.replaceState) history.replaceState(null, "", link.getAttribute("href"));
+      });
+    });
     if ("IntersectionObserver" in window) {
       const navObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
