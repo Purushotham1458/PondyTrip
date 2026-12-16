@@ -70,7 +70,7 @@ section[id],#journey{scroll-margin-top:122px}
 .date-pill{display:inline-flex;align-items:center;gap:10px;margin-top:17px;padding:10px 16px;border:1px solid rgba(214,250,245,.32);border-radius:99px;background:rgba(3,40,53,.65);color:#efffff;font-size:.82rem;font-weight:750;backdrop-filter:blur(10px)}
 .date-pill b{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 5px rgba(102,222,212,.15)}
 .countdown-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;color:#d4f0ed;font-size:.72rem;font-weight:800;letter-spacing:.09em}
-.countdown-strip strong{padding:7px 12px;border-radius:10px;background:rgba(3,40,53,.75);border:1px solid rgba(214,250,245,.26);font-size:.9rem;letter-spacing:0;color:white}
+.countdown-strip strong{padding:7px 12px;border-radius:10px;background:rgba(3,40,53,.75);border:1px solid rgba(214,250,245,.26);font-size:.9rem;letter-spacing:0;color:white;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* Facts strip */
 .quickfacts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);margin:-25px 28px 0;padding:20px 12px;border:1px solid var(--line);border-radius:18px;background:rgba(7,48,62,.94);box-shadow:0 18px 44px rgba(0,10,18,.24);backdrop-filter:blur(14px)}
 .fact{padding:4px 22px;border-right:1px solid var(--line)}.fact:last-child{border:0}
@@ -546,12 +546,13 @@ footer{color:#819397}footer .footer-mark{color:var(--teal)}.back-top{background:
     }
     renderTripData();
 
-    // Countdown to the outbound train: 18 December 2026, 6:10 PM IST.
+    // Live countdown to the outbound train: 18 December 2026, 6:10:00 PM IST.
+    // The explicit +05:30 offset keeps the target fixed to Chennai/India time.
+    const tripDepartureTime = new Date("2026-12-18T18:10:00+05:30").getTime();
     function updateTripCountdown() {
-      const target = new Date("2026-12-18T18:10:00+05:30").getTime();
-      const remaining = target - Date.now();
       const output = document.getElementById("tripCountdown");
       if (!output) return;
+      const remaining = tripDepartureTime - Date.now();
       if (remaining <= 0) {
         output.textContent = "Pondy time! 🌊";
         return;
@@ -559,10 +560,14 @@ footer{color:#819397}footer .footer-mark{color:var(--teal)}.back-top{background:
       const days = Math.floor(remaining / 86400000);
       const hours = Math.floor((remaining % 86400000) / 3600000);
       const minutes = Math.floor((remaining % 3600000) / 60000);
-      output.textContent = days + "d  " + hours + "h  " + minutes + "m";
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      const milliseconds = Math.floor(remaining % 1000);
+      const pad = (value, width = 2) => String(value).padStart(width, "0");
+      output.textContent = days + "d  " + pad(hours) + ":" + pad(minutes) + ":" +
+        pad(seconds) + "." + pad(milliseconds, 3);
     }
     updateTripCountdown();
-    window.setInterval(updateTripCountdown, 60000);
+    window.setInterval(updateTripCountdown, 31);
 
     // Subtle reveal on scroll; content remains visible when reduced motion is preferred.
     const revealTargets = document.querySelectorAll("main section:not(.hero), .closing-box");
