@@ -105,6 +105,32 @@
       .summary-tile span{text-align:right}
       .villa-card h3 br{display:none}
     }
+  
+    /* Premium polish */
+    .trip-nav{position:sticky;top:10px;z-index:30;width:min(900px,calc(100% - 44px));margin:0 auto 22px;padding:8px;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #ffffffc9;border-radius:999px;background:rgba(255,254,250,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 35px #1b414014}
+    .trip-nav a{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:999px;text-decoration:none;color:#53676a;font-size:.78rem;font-weight:750;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+    .trip-nav a:hover,.trip-nav a:focus-visible{background:var(--sea-dark);color:white;transform:translateY(-1px);outline:none}
+    .hero{background:linear-gradient(115deg,#ffe0cb 0%,#ffefbf 43%,#8ccbd1 100%);box-shadow:0 24px 70px #ad806333}
+    .hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:22px}
+    .hero-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:999px;text-decoration:none;font-size:.8rem;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+    .hero-btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px #234e3d20}
+    .hero-btn.primary{background:var(--sea-dark);color:white}
+    .hero-btn.secondary{background:#fffefaad;border:1px solid #ffffffc9;color:var(--sea-dark)}
+    .countdown-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px;color:#315e5c;font-size:.78rem;font-weight:750}
+    .countdown-strip strong{font-variant-numeric:tabular-nums;background:#fffefaad;border:1px solid #ffffffb8;padding:6px 11px;border-radius:999px}
+    .topbar{height:68px}
+    .quickfacts,.train-card,.place,.spotlight,.quote-card,.person-card,.villa-card,.video-card{transition:transform .25s ease,box-shadow .25s ease}
+    .train-card:hover,.place:hover,.spotlight:hover,.quote-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #25474b14}
+    .person-card:hover{transform:translateX(3px);box-shadow:0 9px 22px #1d3f3d10}
+    .section-head{scroll-margin-top:90px}
+    section[id],#journey{scroll-margin-top:90px}
+    .back-top{position:fixed;right:20px;bottom:20px;z-index:25;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--sea-dark);color:white;text-decoration:none;font-size:1.2rem;box-shadow:0 8px 24px #173c3c35;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+    .back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.in-view{opacity:1;transform:translateY(0)}
+    @media(max-width:760px){.trip-nav{width:calc(100% - 24px);justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;border-radius:18px}.trip-nav::-webkit-scrollbar{display:none}.trip-nav a{padding:9px 13px;font-size:.73rem}.hero-actions{gap:8px}.hero-btn{padding:11px 14px;font-size:.75rem}.countdown-strip{font-size:.72rem}.back-top{right:14px;bottom:14px;width:42px;height:42px}}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
   </style>
 </head>
 <body>
@@ -112,6 +138,10 @@
     <a class="brand" href="#top" aria-label="Pondy, Together home">pondy<span>.</span>together</a>
     <a class="toplink" href="#group">Crew & villa details <span aria-hidden="true">↘</span></a>
   </header>
+
+  <nav class="trip-nav" aria-label="Trip sections">
+    <a href="#journey">🚆 Journey</a><a href="#itinerary">🗓 Itinerary</a><a href="#places">📍 Places</a><a href="#group">👥 Crew</a><a href="#gallery">🏡 Villa</a>
+  </nav>
   <main id="top">
     <div class="wrap">
       <section class="hero" aria-labelledby="hero-title">
@@ -120,6 +150,8 @@
           <h1 id="hero-title">Pondy,<br><em>together.</em></h1>
           <p class="hero-intro">Slow mornings, pastel streets, salty air and a poolside pause. Our friends’ weekend by the sea is on the calendar.</p>
           <div class="date-pill"><b></b> 2 days in Pondy · 19–20 Dec 2026</div>
+          <div class="hero-actions"><a class="hero-btn primary" href="#itinerary">Explore the plan <span aria-hidden="true">↘</span></a><a class="hero-btn secondary" href="#journey">Travel details</a></div>
+          <div class="countdown-strip"><span>THE ADVENTURE BEGINS IN</span><strong id="tripCountdown" aria-live="off">Loading countdown…</strong></div>
         </div>
         <div class="hero-stamp" aria-label="Two days in Pondicherry">2 days<br>in Pondy<small>with friends</small></div>
         <div class="illustration" aria-hidden="true">
@@ -200,6 +232,7 @@
     <div class="wrap closing"><div class="closing-box"><div><div class="eyebrow">Save the date · Tell the group</div><h2>Two days. Great friends. Sea air.</h2><p>Two days in Pondy · 19–20 December 2026 · Chennai train travel on 18 & 20 Dec</p></div><div class="closing-date">See you by the sea&nbsp; ☼</div></div></div>
   </main>
   <footer class="wrap"><span class="footer-mark">pondy.together</span><span>Two days by the sea · December 2026</span></footer>
+  <a class="back-top" href="#top" aria-label="Back to top">↑</a>
   <script>
     const tripData = {
       currency: "INR",
@@ -321,6 +354,44 @@
       }
     }
     renderTripData();
+
+    // Countdown to the outbound train: 18 December 2026, 6:10 PM IST.
+    function updateTripCountdown() {
+      const target = new Date("2026-12-18T18:10:00+05:30").getTime();
+      const remaining = target - Date.now();
+      const output = document.getElementById("tripCountdown");
+      if (!output) return;
+      if (remaining <= 0) {
+        output.textContent = "Pondy time! 🌊";
+        return;
+      }
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      output.textContent = days + "d  " + hours + "h  " + minutes + "m";
+    }
+    updateTripCountdown();
+    window.setInterval(updateTripCountdown, 60000);
+
+    // Subtle reveal on scroll; content remains visible when reduced motion is preferred.
+    const revealTargets = document.querySelectorAll("main section:not(.hero), .closing-box");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealTargets.forEach((element) => element.classList.add("reveal"));
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    }
+
+    const backTop = document.querySelector(".back-top");
+    const toggleBackTop = () => backTop && backTop.classList.toggle("visible", window.scrollY > 500);
+    window.addEventListener("scroll", toggleBackTop, { passive: true });
+    toggleBackTop();
   </script>
 </body>
 </html>
