@@ -329,6 +329,37 @@ footer{color:#819397}footer .footer-mark{color:var(--teal)}.back-top{background:
 .countdown-clock .time-ms b{font-size:.78rem}
 @media(max-width:600px){.countdown-strip{gap:9px}.countdown-clock{gap:4px;padding:9px 10px!important}.countdown-clock .time-unit small{font-size:.42rem}.countdown-heading{font-size:.62rem}}
 
+
+/* Final hero-clock override: high contrast wins over all hero theme rules. */
+.hero .countdown-strip #tripCountdown{
+  display:inline-flex!important;align-items:center!important;gap:clamp(5px,1.2vw,11px)!important;
+  padding:14px 16px!important;background:#ffffff!important;color:#073b4c!important;
+  border:3px solid #ffd166!important;border-radius:17px!important;
+  box-shadow:0 7px 0 rgba(0,0,0,.18),0 0 0 5px rgba(255,209,102,.32),0 14px 30px rgba(0,0,0,.28)!important;
+  text-shadow:none!important;opacity:1!important;filter:none!important;
+}
+.hero .countdown-strip #tripCountdown .time-unit b{
+  color:#073b4c!important;font-size:clamp(1.15rem,3.2vw,1.65rem)!important;
+  font-weight:950!important;line-height:1.05!important;text-shadow:none!important;
+}
+.hero .countdown-strip #tripCountdown .time-unit small{
+  color:#315e6b!important;font-weight:950!important;font-size:.57rem!important;
+}
+.hero .countdown-strip #tripCountdown i{
+  color:#d45b27!important;font-weight:950!important;opacity:1!important;
+}
+.hero .countdown-strip #tripCountdown .time-ms,
+.hero .countdown-strip #tripCountdown .time-ms b{
+  color:#c34d24!important;font-weight:950!important;font-size:1rem!important;
+}
+.hero .countdown-heading{color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.8)!important}
+@media(max-width:600px){
+ .hero .countdown-strip #tripCountdown{gap:5px!important;padding:12px 10px!important}
+ .hero .countdown-strip #tripCountdown .time-unit b{font-size:1.12rem!important}
+ .hero .countdown-strip #tripCountdown .time-unit small{font-size:.46rem!important}
+ .hero .countdown-strip #tripCountdown .time-ms,
+ .hero .countdown-strip #tripCountdown .time-ms b{font-size:.88rem!important}
+}
 </style>
 </head>
 <body>
