@@ -355,6 +355,94 @@
       .inspo-tile img{transition:none}
     }
 
+
+    /* SUNLIGHT + SEA MOTION EXPERIENCE */
+    .hero{
+      position:relative;isolation:isolate;overflow:hidden;
+      background:
+        linear-gradient(90deg,rgba(3,30,40,.82) 0%,rgba(3,37,46,.53) 48%,rgba(3,37,46,.08) 100%),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=92") center 58%/cover no-repeat;
+      min-height:690px;
+    }
+    .hero:before{
+      content:"";position:absolute;inset:-12%;z-index:0;border-radius:0;
+      background:radial-gradient(circle at 77% 22%,rgba(255,226,155,.60) 0 3.5%,rgba(255,220,143,.18) 8%,transparent 25%),
+      conic-gradient(from 210deg at 77% 22%,transparent 0deg,rgba(255,231,176,.12) 12deg,transparent 23deg,rgba(255,231,176,.10) 36deg,transparent 48deg,rgba(255,231,176,.09) 65deg,transparent 82deg);
+      animation:sun-breathe 8s ease-in-out infinite alternate;pointer-events:none;
+    }
+    .hero:after{
+      content:"";position:absolute;z-index:0;left:-8%;right:-8%;bottom:-3px;height:42%;
+      background:
+        linear-gradient(180deg,transparent 0%,rgba(9,84,99,.12) 20%,rgba(4,67,83,.52) 100%),
+        repeating-linear-gradient(174deg,transparent 0 13px,rgba(255,255,255,.14) 14px,transparent 16px 29px);
+      mask-image:linear-gradient(180deg,transparent 0%,#000 36%);
+      animation:sea-glide 9s ease-in-out infinite alternate;pointer-events:none;
+    }
+    .hero-copy{position:relative;z-index:3}
+    .hero .eyebrow,.hero h1,.hero-intro,.hero-actions,.date-pill,.countdown-strip{position:relative;z-index:3}
+    .hero-stamp{z-index:4}
+    .hero .illustration{z-index:1;opacity:.22;filter:drop-shadow(0 14px 24px rgba(0,30,38,.2))}
+    .hero-sun{
+      position:absolute;z-index:1;right:13%;top:10%;width:clamp(95px,13vw,170px);aspect-ratio:1;border-radius:50%;
+      background:radial-gradient(circle at 38% 35%,#fff7d7 0%,#ffe6a3 38%,rgba(255,207,119,.82) 62%,rgba(255,201,112,0) 73%);
+      filter:blur(1px);box-shadow:0 0 45px 18px rgba(255,218,144,.26),0 0 120px 42px rgba(255,207,128,.18);
+      animation:sun-float 10s ease-in-out infinite alternate;pointer-events:none;
+    }
+    .hero-sun-rays{
+      position:absolute;z-index:1;right:-3%;top:-42%;width:70%;height:120%;transform-origin:75% 34%;
+      background:repeating-conic-gradient(from -16deg at 75% 34%,rgba(255,235,185,.14) 0deg 2deg,transparent 2deg 13deg);
+      mask-image:radial-gradient(ellipse at 75% 34%,#000 0%,transparent 66%);
+      animation:rays-turn 90s linear infinite;pointer-events:none;
+    }
+    .hero-sparkles{position:absolute;z-index:2;inset:45% 0 0;pointer-events:none;overflow:hidden}
+    .hero-sparkles i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:2px;border-radius:100%;background:rgba(255,245,208,.88);box-shadow:0 0 9px 2px rgba(255,233,175,.45);animation:water-twinkle var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+    @keyframes sun-breathe{from{opacity:.55;transform:scale(.98)}to{opacity:1;transform:scale(1.04)}}
+    @keyframes sun-float{from{transform:translateY(0) scale(.98)}to{transform:translateY(13px) scale(1.04)}}
+    @keyframes rays-turn{to{transform:rotate(360deg)}}
+    @keyframes sea-glide{from{background-position:0 0,0 0}to{background-position:0 0,90px 24px}}
+    @keyframes water-twinkle{from{opacity:.15;transform:scaleX(.5)}to{opacity:.95;transform:scaleX(1.35)}}
+    /* Every chapter gets its own sunlight / ocean atmosphere */
+    #journey{background:radial-gradient(ellipse at 92% 12%,rgba(255,218,151,.34),transparent 30%),linear-gradient(180deg,#f8f7f1,#eaf4ef 100%);border-radius:30px;padding:78px 34px 92px;margin-top:42px}
+    .plan-section{background:linear-gradient(150deg,rgba(219,241,237,.96),rgba(211,235,234,.94)),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=80") center/cover fixed}
+    #places{position:relative;isolation:isolate}
+    #places:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 8% 12%,rgba(255,215,145,.20),transparent 28%),radial-gradient(ellipse at 92% 66%,rgba(99,183,180,.16),transparent 35%);pointer-events:none}
+    #group{background:linear-gradient(145deg,#f7f5ec,#e5f2ed 65%,#f9ead7);border-radius:30px;padding:82px 34px;margin-top:35px;margin-bottom:35px}
+    .quote-section{background:linear-gradient(135deg,rgba(247,235,215,.94),rgba(221,241,237,.94)),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=75") center/cover}
+    .gallery{background:linear-gradient(135deg,rgba(218,238,239,.93),rgba(245,238,220,.96)),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=75") center/cover}
+    .train-card,.spotlight,.quote-card,.person-card,.video-card,.villa-card{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .train-card{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(237,248,244,.91))}
+    .spotlight{background:rgba(255,255,255,.86)}
+    .quote-card{box-shadow:0 18px 48px rgba(15,76,80,.11)}
+    .ocean-break{height:190px;background-image:linear-gradient(90deg,rgba(4,44,56,.28),rgba(4,44,56,.06),rgba(4,44,56,.3)),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=90");background-size:cover;background-position:center 48%;position:relative}
+    .ocean-break:before,.ocean-break:after{content:"";position:absolute;left:-5%;width:110%;height:42px;border-radius:50%;background:rgba(247,248,244,.96);filter:blur(1px)}
+    .ocean-break:before{top:-28px;animation:shore-wave 9s ease-in-out infinite alternate}
+    .ocean-break:after{bottom:-32px;background:rgba(247,248,244,.9);animation:shore-wave 11s ease-in-out infinite alternate-reverse}
+    .ocean-break span{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.04em}
+    @keyframes shore-wave{from{transform:translateX(-2%) rotate(-1deg) scaleY(.8)}to{transform:translateX(2%) rotate(1deg) scaleY(1.25)}}
+    .section-head h2{position:relative}
+    .section-head h2:after{content:"";display:block;width:56px;height:3px;margin-top:18px;border-radius:5px;background:linear-gradient(90deg,#ef896f,#f1c978,#68bcb6)}
+    .hero .hero-actions a{box-shadow:0 9px 25px rgba(0,0,0,.16)}
+    .hero .hero-actions a.primary{box-shadow:0 9px 30px rgba(247,219,161,.24)}
+    .inspo-tile:after{background:linear-gradient(180deg,transparent 35%,rgba(4,32,39,.78))}
+    .inspo-tile{transform:translateZ(0)}
+    .inspo-tile img{filter:saturate(1.07) contrast(1.02)}
+    .quickfacts{background:rgba(255,255,255,.91);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .closing-box{position:relative;overflow:hidden}
+    .closing-box:after{content:"☼";position:absolute;right:8%;top:-38px;font-size:12rem;line-height:1;color:rgba(255,255,255,.26);animation:sun-float 9s ease-in-out infinite alternate;pointer-events:none}
+    @media(max-width:760px){
+      .hero{min-height:660px;background-position:56% center}
+      .hero:before{inset:-5%;background:radial-gradient(circle at 82% 18%,rgba(255,226,155,.46) 0 5%,rgba(255,220,143,.12) 14%,transparent 35%),conic-gradient(from 210deg at 82% 18%,transparent,rgba(255,231,176,.12),transparent 30deg,rgba(255,231,176,.1),transparent 70deg)}
+      .hero-sun{right:9%;top:9%;width:100px}
+      .hero-sun-rays{right:-22%;top:-20%;width:100%;height:95%}
+      #journey,#group{padding:62px 18px;margin-top:25px;margin-bottom:25px;border-radius:22px}
+      .ocean-break{height:135px}
+      .plan-section,.quote-section,.gallery{background-attachment:scroll}
+      .closing-box:after{right:1%;top:0;font-size:7rem}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero:before,.hero-sun,.hero-sun-rays,.hero:after,.hero-sparkles i,.ocean-break:before,.ocean-break:after,.closing-box:after{animation:none!important}
+    }
+
   </style>
 </head>
 <body>
@@ -368,7 +456,7 @@
   </nav>
   <main id="top">
     <div class="wrap">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" aria-labelledby="hero-title"><div class="hero-sun" aria-hidden="true"></div><div class="hero-sun-rays" aria-hidden="true"></div><div class="hero-sparkles" aria-hidden="true"><i style="--x:52%;--y:28%;--w:32px;--t:2.2s;--d:-.2s"></i><i style="--x:65%;--y:46%;--w:48px;--t:3.1s;--d:-1.4s"></i><i style="--x:82%;--y:34%;--w:24px;--t:2.7s;--d:-.8s"></i><i style="--x:39%;--y:58%;--w:38px;--t:3.5s;--d:-2s"></i><i style="--x:73%;--y:70%;--w:54px;--t:2.9s;--d:-.5s"></i><i style="--x:91%;--y:57%;--w:30px;--t:3.8s;--d:-2.5s"></i></div>
         <div class="hero-copy">
           <div class="eyebrow">A little escape with your favourite people</div>
           <h1 id="hero-title">Pondy,<br><em>together.</em></h1>
@@ -416,7 +504,7 @@
         <aside class="villa-card"><div class="villa-main"><div class="villa-mark" aria-hidden="true">GS</div><div class="eyebrow">Our two-day Pondy stay · 19—20 December</div><h3>New Golden Sparrow<br>Home Stay</h3><div class="villa-tagline">A dreamland of luxury & comfort</div><div class="villa-features"><span>Private villa · entire place</span><span>Outdoor swimming pool</span><span>Free private parking</span></div></div><div class="villa-contact"><small>Villa contact</small><a id="villaPhone1" href="tel:+918778259460">+91 87782 59460</a><a id="villaPhone2" href="tel:+919944539113">+91 99445 39113</a><div class="villa-note">Two days in Pondy · friends together</div><a class="map-link" id="villaMap" href="https://maps.app.goo.gl/C44xxSeQbFYPLERh9" target="_blank" rel="noopener noreferrer" aria-label="Open New Golden Sparrow Home Stay in Google Maps">⌖ Open in Google Maps ↗</a></div></aside></div>
       </div>
     </section>
-    <div class="ocean-break" aria-label="Animated Pondicherry sea waves"><span>Let the sea set the pace</span></div>
+    <div class="ocean-break" aria-label="Ocean waves and sunlight"><span>Let the sea set the pace</span></div>
     <section class="wrap" id="places"><div class="section-head"><div><div class="eyebrow">Pondy, beyond the postcard</div><h2>Sea air, pastel streets<br>& little discoveries.</h2></div><p>Save these spots for a slow stroll, a photo stop and a taste of Pondicherry’s coastal and French-colonial character.</p></div>
       <div class="inspo-grid">
         <figure class="inspo-tile"><img src="media/white-town-puducherry.jpg" alt="Tree-lined French-colonial street in White Town, Puducherry" loading="lazy"><figcaption class="inspo-caption"><strong>French Quarter · White Town</strong><span>Mustard walls, bougainvillea and quiet lanes.</span><span class="credit-line">Photo: <a href="https://commons.wikimedia.org/wiki/File:Streets_of_White_town,_Puducherry.jpg" target="_blank" rel="noopener">iMahesh / Wikimedia Commons</a> · CC BY-SA 4.0</span></figcaption></figure>
@@ -451,6 +539,7 @@
         <article class="quote-card"><div class="quote-index">04 · THE MEMORY</div><blockquote>Collect moments together; the photographs will follow.</blockquote><div class="quote-by">A Pondy crew thought</div></article>
       </div>
     </div></section>
+    <div class="ocean-break" aria-label="Sunlit ocean waves"><span>Sun, sand &amp; unforgettable stories</span></div>
     <section class="gallery" id="gallery"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A preview of our stay</div><h2>New Golden Sparrow<br>Home Stay.</h2></div><p>Take a look at the villa where our Pondy crew will stay together.</p></div>
       <div class="video-card"><video controls preload="metadata" playsinline aria-label="Video preview of New Golden Sparrow Home Stay in Pondicherry"><source src="media/pondy-trip-video.mp4" type="video/mp4">Your browser does not support MP4 video playback.</video><div class="video-caption"><strong>New Golden Sparrow Home Stay</strong><span>Villa preview · Pondicherry</span></div></div>
     </div></section>
