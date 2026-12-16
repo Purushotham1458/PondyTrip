@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf7f0">
+  <meta name="theme-color" content="#fffaf1">
   <meta name="description" content="A two-day Pondicherry escape with friends, December 19–20, 2026.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23155d67'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='34' fill='%23fffefa'%3EP%3C/text%3E%3C/svg%3E">
   <title>Pondy, Together — Two Days by the Sea</title>
@@ -267,6 +267,44 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 0 28px;b
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal,.reveal-child{opacity:1;transform:none}
 }
+
+/* Fresh bright coastal redesign */
+:root{color-scheme:light;--ink:#183d49;--muted:#617c83;--paper:#fffaf1;--teal:#087f8c;--teal2:#20b4aa;--coral:#f07861;--mango:#f3b642;--blue:#6caed0;--lav:#9585c9;--line:#e5e0d5;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans','Manrope',system-ui,sans-serif;--shadow:0 18px 48px rgba(34,73,79,.10)}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{color:var(--ink);background:#fffaf1;background-image:radial-gradient(ellipse at 8% 12%,rgba(255,210,151,.2),transparent 28%),radial-gradient(ellipse at 92% 38%,rgba(111,200,194,.16),transparent 28%),linear-gradient(180deg,#fffaf1,#f4f8f1 55%,#fff8ef);background-attachment:fixed}
+.eyebrow{color:var(--teal)}
+.brand{color:var(--ink)}.brand span{color:var(--coral)}.toplink{color:var(--teal)}
+/* Ordered navigation, no floating pill or sticky overlap */
+.trip-nav{position:relative;top:auto;z-index:5;width:min(1160px,calc(100% - 48px));margin:0 auto 24px;padding:9px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;border:1px solid #e8e1d3;border-radius:18px;background:rgba(255,255,255,.92);box-shadow:0 8px 26px rgba(39,77,79,.07);backdrop-filter:none}
+.trip-nav a{min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 7px;border-radius:12px;color:#47666d;font-size:.76rem;font-weight:800;line-height:1.2}
+.trip-nav a:nth-child(1){background:#e6f5f1}.trip-nav a:nth-child(2){background:#fff2d9}.trip-nav a:nth-child(3){background:#fde9e2}.trip-nav a:nth-child(4){background:#eeebfa}.trip-nav a:nth-child(5){background:#e7f1fa}.trip-nav a:nth-child(6){background:#f9edda}
+.trip-nav a span{font-size:.62rem;opacity:.58;letter-spacing:.04em}.trip-nav a:hover{filter:saturate(1.2);transform:translateY(-2px)}.trip-nav a.active{background:var(--teal);color:white;box-shadow:0 5px 14px rgba(8,127,140,.2)}
+section[id],#journey{scroll-margin-top:24px}
+.hero{min-height:560px;border-radius:30px;background:linear-gradient(100deg,rgba(5,68,79,.88),rgba(7,103,116,.46) 55%,rgba(13,113,126,.04)),url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=90") center/cover no-repeat;box-shadow:0 24px 60px rgba(21,86,94,.18)}
+.hero .eyebrow{color:#ffe29d}.hero h1{color:white;text-shadow:0 5px 28px rgba(0,0,0,.25)}.hero h1 em{color:#ffcf8a}.hero-intro{color:#f2ffff}.date-pill{background:rgba(5,62,73,.56);color:white;border-color:rgba(255,255,255,.42)}.date-pill b{background:#ffc96e}.countdown-strip{color:#e8ffff}.countdown-strip strong{background:#fff3d9;color:#175663}
+.quickfacts{background:#fffdf8;border-color:#e9e0ce;box-shadow:var(--shadow)}.fact{border-color:var(--line)}.fact-label,.fact-note{color:var(--muted)}.fact-value{color:var(--ink)}
+#journey,.plan-section,.budget-section,#group,#places,.quote-section,.gallery{border-color:#e8e1d4;background-color:rgba(255,255,255,.9);box-shadow:var(--shadow)}
+#journey,#places,#group{background:rgba(255,255,255,.9)}
+.plan-section{background:linear-gradient(135deg,#f1fbf8,#fff8ec)}.budget-section{background:linear-gradient(135deg,#fff4e7,#eff9f7)}.quote-section{background:linear-gradient(135deg,#f4f0fb,#fff8ec)}.gallery{background:linear-gradient(135deg,#edf8f6,#f8f1e5)}
+.section-head h2{color:var(--ink)}.section-head p{color:var(--muted)}.section-head h2:after{background:linear-gradient(90deg,var(--coral),var(--mango),var(--teal2))}
+.train-card{border-color:#e6e0d4;background:linear-gradient(155deg,#fffefa,#f3faf7);box-shadow:0 10px 26px rgba(36,77,80,.06)}.train-card:nth-child(2){background:linear-gradient(155deg,#fffaf0,#fff0e9)}.train-card:nth-child(3){background:linear-gradient(155deg,#f7f4ff,#eef7fb)}
+.train-label{color:var(--teal)}.train-no{background:#e0f3ef;color:#176c72}.train-name,.station b{color:var(--ink)}.station small,.depart-item small{color:#789096}.route{border-color:var(--line)}.route-line{background:linear-gradient(90deg,var(--coral),var(--mango),var(--teal2))}.route-line:after{color:var(--teal)}.depart-item{background:#eaf5f2}.depart-item b{color:#176b73}.train-foot{color:var(--muted)}
+.timeline:before{background:linear-gradient(var(--coral),var(--mango),var(--teal2))}.day:before{background:var(--coral);box-shadow:0 0 0 2px var(--coral)}.day:nth-child(2):before{background:var(--teal2);box-shadow:0 0 0 2px var(--teal2)}.day-date{border-color:#f1d7b0;background:#fff0d8;color:#9a6023}.day h3{color:var(--ink)}.day p{color:var(--muted)}
+.villa-card{background:linear-gradient(145deg,#087f8c,#20aaa1 62%,#e5ad57);box-shadow:0 18px 40px rgba(14,111,115,.16)}.villa-card .eyebrow,.villa-contact small{color:#ffedc7}.villa-card h3,.villa-contact a{color:white}.villa-tagline,.villa-note{color:#e9fffa}.villa-features span{border-color:rgba(255,255,255,.36);color:white}.villa-contact{border-color:rgba(255,255,255,.3)}.map-link{background:#fff5df;color:#17636b!important}
+.budget-overview,.budget-chart-card{border-color:#e6e0d5;background:#fffefa;box-shadow:0 10px 26px rgba(36,77,80,.06)}.budget-kicker,.collection-label,.collection-target span{color:#70878b}.budget-total{color:var(--teal)}.budget-sub,.budget-footnote{color:var(--muted)}.budget-per-person{border-color:var(--line)}.budget-per-person span{color:var(--muted)}.budget-per-person strong{color:var(--coral)}.budget-list>div{border-color:#eee9df}.budget-list span{color:#526d73}.budget-list strong{color:var(--ink)}.budget-dot{background:var(--mango)}.budget-dot.drinks{background:var(--coral)}.budget-dot.travel{background:var(--blue)}.budget-dot.villa{background:var(--lav)}.chart-heading h3{color:var(--ink)}.chart-select-label{color:var(--muted)}.chart-select-label select{border-color:#d9e3dd;background:#f5faf7;color:var(--ink)}.chart-total-row{border-color:var(--line);color:var(--muted)}.chart-total-row strong{color:var(--teal)}
+.collection-meter{border-color:#e4e4d6;background:linear-gradient(110deg,#eff9f5,#fff8e9)}.collection-meter-top strong,.summary-tile b{color:var(--teal)}.collection-target strong{color:#a96838}.collection-track{background:#e3e7df}.collection-track span{background:linear-gradient(90deg,var(--teal2),var(--mango),var(--coral))}.collection-meter-bottom{color:var(--muted)}.collection-meter-bottom strong{color:var(--teal)}
+.summary-tile{border-color:#e9e2d5;background:#fffefa}.summary-tile:nth-child(2){background:#fff5e6}.summary-tile:nth-child(3){background:#eff8f6}.summary-tile span{color:var(--muted)}
+.person-card{border-color:#e8e3d8;background:#fffefa}.person-name{color:var(--ink)}.person-meta{color:var(--muted)}.person-amount{color:var(--teal)}.person-initial{background:#dff2ed;color:#147681}.person-card:nth-child(3n+2) .person-initial{background:#ffedda;color:#b56b32}.person-card:nth-child(3n) .person-initial{background:#eae6f8;color:#7163a8}
+.inspo-tile{background:#d5e9e5;box-shadow:0 8px 22px rgba(34,73,79,.1)}.inspo-caption{color:white}.explore-head h3{color:var(--ink)}.explore-head p{color:var(--muted)}
+.spotlight{border-color:#e7e1d5;background:#fffefa}.spotlight:nth-child(3n+2){background:#fff7e9}.spotlight:nth-child(3n){background:#f0f8f5}.spotlight h4{color:var(--ink)}.spotlight p{color:var(--muted)}.spotlight a{color:var(--teal)}.spotlight-icon{background:#dff2ed;color:var(--teal)}
+.quote-card{border-color:#e7deed;background:#fffefa}.quote-card:nth-child(2){background:#fff3e3}.quote-card:nth-child(3){background:#edf8f5}.quote-card:nth-child(4){background:#f2effb}.quote-index{color:var(--coral)}.quote-card blockquote{color:var(--ink)}.quote-by{color:var(--muted)}
+.ocean-break{background:#087f8c url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=85") center 54%/cover no-repeat}
+.video-card{border-color:#e4e1d7;background:#fffefa}.video-card video{background:#123f4a}.video-caption strong{color:var(--ink)}.video-caption span{color:var(--muted)}
+.closing-box{background:linear-gradient(110deg,#087f8c,#20aaa1 55%,#e7ad55);box-shadow:0 18px 42px rgba(16,111,114,.18)}.closing-box .eyebrow{color:#ffe6b2}.closing-box h2{color:white}.closing-box p{color:#e6fffa}.closing-date{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.15);color:white}
+footer{color:#819397}footer .footer-mark{color:var(--teal)}.back-top{background:var(--teal);box-shadow:0 8px 22px rgba(8,127,140,.25)}.scroll-progress{background:linear-gradient(90deg,var(--coral),var(--mango),var(--teal2))}
+@media(max-width:900px){.trip-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.trip-nav{width:calc(100% - 28px);position:relative;top:auto;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;gap:6px}.trip-nav a{min-height:42px;font-size:.68rem;padding:7px 3px}.hero{background-position:58% center}.quickfacts{background:#fffdf8}.plan-section,.budget-section,.quote-section,.gallery{background-color:#fffefa}}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal-child{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -276,7 +314,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:20px 0 28px;b
   </header>
 
   <nav class="trip-nav" aria-label="Trip sections">
-    <a href="#journey">🚆 Journey</a><a href="#itinerary">🗓 Itinerary</a><a href="#budget">₹ Budget</a><a href="#places">📍 Places</a><a href="#group">💰 Contributions</a><a href="#gallery">🏡 Villa</a>
+    <a href="#journey"><span>01</span> 🚆 Journey</a><a href="#itinerary"><span>02</span> 🗓 Itinerary</a><a href="#budget"><span>03</span> ₹ Budget</a><a href="#places"><span>04</span> 📍 Places</a><a href="#group"><span>05</span> 💰 Contributions</a><a href="#gallery"><span>06</span> 🏡 Villa</a>
   </nav>
   <main id="top">
     <div class="wrap">
