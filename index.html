@@ -182,6 +182,54 @@
       .countdown-strip span{font-size:.52rem}
     }
 
+
+    /* Living coastline: animated wave edges and scroll-reactive sea light */
+    body{background:#f8f7f1;transition:background-color .8s ease}
+    body:after{
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.85;
+      background:radial-gradient(ellipse at 8% 24%,rgba(116,190,190,.18),transparent 35%),radial-gradient(ellipse at 92% 76%,rgba(243,204,145,.16),transparent 32%);
+      transition:opacity .8s ease,filter .8s ease;
+    }
+    body[data-sea-scene="journey"]:after{filter:hue-rotate(12deg)}
+    body[data-sea-scene="itinerary"]:after{filter:hue-rotate(35deg);opacity:1}
+    body[data-sea-scene="places"]:after{filter:hue-rotate(-12deg)}
+    body[data-sea-scene="group"]:after{filter:hue-rotate(48deg)}
+    body[data-sea-scene="gallery"]:after{filter:hue-rotate(-28deg)}
+    .plan-section,.quote-section,.gallery{position:relative;isolation:isolate;overflow:hidden}
+    .plan-section{background:linear-gradient(135deg,#e7f3f0 0%,#dcefed 48%,#f4f0e5 100%)}
+    .quote-section{background:linear-gradient(135deg,#f4eee2 0%,#e5f1ef 55%,#e8edf4 100%)}
+    .gallery{background:linear-gradient(135deg,#dcebed 0%,#eaf2ed 52%,#f7eddf 100%)}
+    .plan-section:before,.quote-section:before,.gallery:before{
+      content:"";position:absolute;z-index:-1;left:-5%;right:-5%;top:-1px;height:58px;
+      background-repeat:repeat-x;background-size:900px 58px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='58' viewBox='0 0 900 58'%3E%3Cpath d='M0 22 Q112 2 225 22 T450 22 T675 22 T900 22 V0 H0Z' fill='%23faf7f0' fill-opacity='.92'/%3E%3Cpath d='M0 31 Q112 11 225 31 T450 31 T675 31 T900 31' fill='none' stroke='%237db9b7' stroke-opacity='.22' stroke-width='2'/%3E%3C/svg%3E");
+      animation:wave-drift 22s linear infinite;
+      pointer-events:none;
+    }
+    .quote-section:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='58' viewBox='0 0 900 58'%3E%3Cpath d='M0 22 Q112 2 225 22 T450 22 T675 22 T900 22 V0 H0Z' fill='%23f0eee7' fill-opacity='.92'/%3E%3Cpath d='M0 31 Q112 11 225 31 T450 31 T675 31 T900 31' fill='none' stroke='%237db9b7' stroke-opacity='.25' stroke-width='2'/%3E%3C/svg%3E");animation-duration:27s}
+    .gallery:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='58' viewBox='0 0 900 58'%3E%3Cpath d='M0 22 Q112 2 225 22 T450 22 T675 22 T900 22 V0 H0Z' fill='%23f4eee2' fill-opacity='.92'/%3E%3Cpath d='M0 31 Q112 11 225 31 T450 31 T675 31 T900 31' fill='none' stroke='%237db9b7' stroke-opacity='.25' stroke-width='2'/%3E%3C/svg%3E");animation-duration:31s}
+    @keyframes wave-drift{from{background-position:0 0}to{background-position:900px 0}}
+    .plan-section .section-head h2,.quote-section .section-head h2,.gallery .section-head h2{text-wrap:balance}
+    .plan-section .day,.quote-section .quote-card,.gallery .video-card{transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease}
+    .plan-section .day:hover{transform:translateX(5px)}
+    .quote-card{transition:transform .35s ease,box-shadow .35s ease}
+    .quote-card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 38px rgba(31,75,78,.13)}
+    .spotlight,.place,.train-card,.person-card{transition:transform .35s ease,box-shadow .35s ease}
+    .spotlight:hover,.place:hover,.train-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(31,75,78,.12)}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+    .reveal.in-view{opacity:1;transform:translateY(0)}
+    .back-top{transition:opacity .25s ease,transform .25s ease,background .25s ease}
+    @media(max-width:760px){
+      .plan-section:before,.quote-section:before,.gallery:before{height:42px;background-size:650px 42px}
+      .plan-section,.quote-section,.gallery{background-attachment:scroll}
+      .quote-card:hover,.spotlight:hover,.place:hover,.train-card:hover{transform:none}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .plan-section:before,.quote-section:before,.gallery:before{animation:none}
+      body,.reveal,.quote-card,.spotlight,.place,.train-card{transition:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+
   </style>
 </head>
 <body>
@@ -437,6 +485,25 @@
         });
       }, { threshold: 0.08 });
       revealTargets.forEach((element) => revealObserver.observe(element));
+    }
+
+
+    // Let the page's ambient sea colours shift as each trip chapter enters view.
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const sceneObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const section = entry.target;
+          const scene = section.id === "journey" ? "journey"
+            : section.id === "itinerary" ? "itinerary"
+            : section.id === "places" ? "places"
+            : section.id === "group" ? "group"
+            : section.id === "gallery" ? "gallery"
+            : "coast";
+          document.body.dataset.seaScene = scene;
+        });
+      }, { rootMargin: "-28% 0px -48% 0px", threshold: 0 });
+      document.querySelectorAll("main section[id], main section.plan-section").forEach((section) => sceneObserver.observe(section));
     }
 
     const backTop = document.querySelector(".back-top");
