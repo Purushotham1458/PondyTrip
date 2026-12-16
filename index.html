@@ -443,6 +443,29 @@
       .hero:before,.hero-sun,.hero-sun-rays,.hero:after,.hero-sparkles i,.ocean-break:before,.ocean-break:after,.closing-box:after{animation:none!important}
     }
 
+  
+    /* Budget dashboard and responsive refinements */
+    .budget-section{background:linear-gradient(135deg,#eaf4f0 0%,#f7f1e7 52%,#f4e9e3 100%)}
+    .budget-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:18px;align-items:stretch}
+    .budget-overview,.budget-chart-card{border:1px solid #ffffff;background:rgba(255,254,250,.9);border-radius:20px;padding:clamp(22px,3vw,32px);box-shadow:0 18px 45px #24494b0c;min-width:0}
+    .budget-overview{background:linear-gradient(145deg,#155d67,#1d7377);color:#fff}
+    .budget-kicker{font-size:.68rem;letter-spacing:.15em;font-weight:800;color:#c3dfd5}
+    .budget-total{font:500 clamp(2.8rem,5vw,4rem)/1.05 var(--serif);letter-spacing:-.06em;margin:10px 0 4px}
+    .budget-sub{font-size:.8rem;color:#d5e6df}
+    .budget-per-person{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;margin:21px 0 13px;border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff35}
+    .budget-per-person span{font-size:.78rem;color:#d5e6df}.budget-per-person strong{font:600 1.3rem var(--serif);color:#ffe3a1}
+    .budget-list{display:grid;gap:13px}.budget-list>div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.84rem}.budget-list strong{white-space:nowrap}
+    .budget-list>div>span{display:flex;align-items:center;gap:9px}.budget-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.budget-dot.food{background:#f4c65e}.budget-dot.drinks{background:#e88b75}.budget-dot.travel{background:#91c9c6}.budget-dot.villa{background:#b6a4d9}
+    .budget-footnote{font-size:.68rem;color:#c6ded7;margin:22px 0 0;line-height:1.5}
+    .budget-chart-card{display:flex;flex-direction:column}.chart-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.chart-heading h3{font:500 1.55rem var(--serif);margin:5px 0 0;letter-spacing:-.03em}
+    .chart-select-label{display:grid;gap:5px;font-size:.68rem;font-weight:750;color:var(--muted);white-space:nowrap}
+    .chart-select-label select{font:600 .78rem var(--sans);color:var(--ink);background:#f5f6f0;border:1px solid #dce4db;border-radius:9px;padding:9px 30px 9px 11px;max-width:145px;outline-offset:3px}
+    .chart-canvas-wrap{position:relative;width:100%;height:290px;min-height:220px;margin:15px auto 8px}.chart-canvas-wrap canvas{max-width:100%;max-height:100%}
+    .chart-total-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:13px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}.chart-total-row strong{font-size:1rem;color:var(--sea-dark)}
+    .hero-actions{display:none!important}.trip-nav{gap:6px;max-width:calc(100% - 20px);overflow-x:auto;scrollbar-width:none}.trip-nav::-webkit-scrollbar{display:none}.trip-nav a{white-space:nowrap}
+    @media(max-width:760px){.budget-layout{grid-template-columns:1fr}.budget-chart-card{min-height:390px}.chart-canvas-wrap{height:260px}.chart-heading{flex-wrap:wrap}.chart-select-label{margin-left:auto}}
+    @media(max-width:430px){.budget-overview,.budget-chart-card{padding:20px}.chart-heading{display:grid}.chart-select-label{margin:0}.chart-select-label select{max-width:none;width:100%}.chart-canvas-wrap{height:235px}.budget-list>div{font-size:.79rem}}
+
   </style>
 </head>
 <body>
@@ -452,7 +475,7 @@
   </header>
 
   <nav class="trip-nav" aria-label="Trip sections">
-    <a href="#journey">🚆 Journey</a><a href="#itinerary">🗓 Itinerary</a><a href="#places">📍 Places</a><a href="#group">👥 Crew</a><a href="#gallery">🏡 Villa</a>
+    <a href="#journey">🚆 Journey</a><a href="#itinerary">🗓 Itinerary</a><a href="#budget">₹ Budget</a><a href="#places">📍 Places</a><a href="#group">👥 Crew</a><a href="#gallery">🏡 Villa</a>
   </nav>
   <main id="top">
     <div class="wrap">
@@ -462,7 +485,7 @@
           <h1 id="hero-title">Pondy,<br><em>together.</em></h1>
           <p class="hero-intro">Slow mornings, pastel streets, salty air and a poolside pause. Our friends’ weekend by the sea is on the calendar.</p>
           <div class="date-pill"><b></b> 2 days in Pondy · 19–20 Dec 2026</div>
-          <div class="hero-actions"><a class="hero-btn primary" href="#itinerary">Explore the plan <span aria-hidden="true">↘</span></a><a class="hero-btn secondary" href="#journey">Travel details</a></div>
+          
           <div class="countdown-strip"><span>THE ADVENTURE BEGINS IN</span><strong id="tripCountdown" aria-live="off">Loading countdown…</strong></div>
         </div>
         <div class="hero-stamp" aria-label="Two days in Pondicherry">2 days<br>in Pondy<small>with friends</small></div>
@@ -505,6 +528,21 @@
       </div>
     </section>
     <div class="ocean-break" aria-label="Ocean waves and sunlight"><span>Let the sea set the pace</span></div>
+    <section id="budget" class="budget-section">
+      <div class="wrap"><div class="section-head"><div><div class="eyebrow">Plan the spend</div><h2>Trip budget,<br>at a glance.</h2></div><p>A simple group estimate for food, drinks, travel and the villa. Change the chart view to compare the split.</p></div>
+        <div class="budget-layout">
+          <article class="budget-overview"><div class="budget-kicker">ESTIMATED GROUP TOTAL</div><div class="budget-total">₹53,500</div><div class="budget-sub">Across the four planned expense heads</div>
+            <div class="budget-per-person"><span>Per person · 19 friends</span><strong>₹2,816</strong></div>
+            <div class="budget-list"><div><span><i class="budget-dot food"></i>Food</span><strong>₹20,000</strong></div><div><span><i class="budget-dot drinks"></i>Alcohol</span><strong>₹14,000</strong></div><div><span><i class="budget-dot travel"></i>Travel · up &amp; down</span><strong>₹3,500</strong></div><div><span><i class="budget-dot villa"></i>Villa · 2 rooms</span><strong>₹16,000</strong></div></div>
+            <p class="budget-footnote">Per-person amount is an equal-share estimate. Actual individual spend may vary.</p>
+          </article>
+          <article class="budget-chart-card"><div class="chart-heading"><div><span class="eyebrow">Expense visualisation</span><h3>Where the money goes</h3></div>
+            <label class="chart-select-label" for="budgetChartType">Chart type<select id="budgetChartType" aria-label="Select budget chart type"><option value="doughnut">Doughnut</option><option value="pie">Pie</option><option value="bar">Bar</option><option value="line">Line</option><option value="radar">Radar</option><option value="polarArea">Polar area</option></select></label></div>
+            <div class="chart-canvas-wrap"><canvas id="budgetChart" role="img" aria-label="Chart showing the four planned group expenses"></canvas></div><div class="chart-total-row"><span>Total planned budget</span><strong>₹53,500</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="wrap" id="places"><div class="section-head"><div><div class="eyebrow">Pondy, beyond the postcard</div><h2>Sea air, pastel streets<br>& little discoveries.</h2></div><p>Save these spots for a slow stroll, a photo stop and a taste of Pondicherry’s coastal and French-colonial character.</p></div>
       <div class="inspo-grid">
         <figure class="inspo-tile"><img src="media/white-town-puducherry.jpg" alt="Tree-lined French-colonial street in White Town, Puducherry" loading="lazy"><figcaption class="inspo-caption"><strong>French Quarter · White Town</strong><span>Mustard walls, bougainvillea and quiet lanes.</span><span class="credit-line">Photo: <a href="https://commons.wikimedia.org/wiki/File:Streets_of_White_town,_Puducherry.jpg" target="_blank" rel="noopener">iMahesh / Wikimedia Commons</a> · CC BY-SA 4.0</span></figcaption></figure>
@@ -547,6 +585,7 @@
   </main>
   <footer class="wrap"><span class="footer-mark">pondy.together</span><span>Two days by the sea · December 2026</span></footer>
   <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script>
     const tripData = {
       currency: "INR",
@@ -768,6 +807,26 @@
     const toggleBackTop = () => backTop && backTop.classList.toggle("visible", window.scrollY > 500);
     window.addEventListener("scroll", toggleBackTop, { passive: true });
     toggleBackTop();
+  
+    // Interactive budget chart with selectable chart modes.
+    (function initBudgetChart(){
+      const canvas=document.getElementById("budgetChart"), selector=document.getElementById("budgetChartType");
+      if(!canvas||!selector||typeof Chart==="undefined") return;
+      const labels=["Food","Alcohol","Travel","Villa · 2 rooms"], values=[20000,14000,3500,16000], colors=["#e8b94e","#e7836c","#6daead","#a99acb"];
+      const money=value=>"₹"+Number(value).toLocaleString("en-IN");
+      let chart;
+      const draw=()=>{
+        if(chart) chart.destroy();
+        const type=selector.value, circular=["pie","doughnut","polarArea"].includes(type);
+        chart=new Chart(canvas.getContext("2d"),{type,data:{labels,datasets:[{label:"Group budget",data:values,backgroundColor:colors,borderColor:"#fffefa",borderWidth:circular?3:1,borderRadius:type==="bar"?8:0,pointRadius:5,pointHoverRadius:7,tension:.35,fill:type==="radar"}]},
+          options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:circular,position:"bottom",labels:{usePointStyle:true,pointStyle:"circle",padding:17,font:{family:"Inter,system-ui",size:11}}},tooltip:{callbacks:{label:context=>" "+context.label+": "+money(context.raw)}}},
+            scales:circular?{}:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{beginAtZero:true,grid:{color:"#e9eee8"},ticks:{callback:value=>money(value),font:{size:10}}}},
+            ...(type==="radar"?{scales:{r:{beginAtZero:true,ticks:{callback:value=>money(value),backdropColor:"transparent"},pointLabels:{font:{size:11}}}}}:{})}
+        });
+      };
+      selector.addEventListener("change",draw); draw();
+    })();
+
   </script>
 </body>
 </html>
