@@ -493,6 +493,38 @@
     @media(max-width:390px){.collection-meter-top strong{font-size:1.3rem}.collection-target span,.collection-label{font-size:.58rem}.collection-meter-bottom{font-size:.68rem}}
     @media(prefers-reduced-motion:reduce){.collection-track span{transition:none}}
 
+  
+    /* Final navigation redesign: every destination stays visible */
+    .trip-nav{
+      position:sticky;top:8px;z-index:100;width:min(1000px,calc(100% - 36px));
+      display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;
+      justify-content:stretch;align-items:stretch;overflow:visible;white-space:normal;
+      margin:0 auto 22px;padding:7px;border:1px solid #dce9e2;border-radius:17px;
+      background:rgba(255,254,250,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      box-shadow:0 8px 24px #1b414014;isolation:isolate;touch-action:pan-y;
+    }
+    .trip-nav a{
+      display:flex;min-width:0;min-height:42px;align-items:center;justify-content:center;
+      padding:8px 7px;border-radius:11px;background:transparent;color:#53676a;
+      font-size:.76rem;font-weight:750;line-height:1.2;text-align:center;white-space:normal;
+      transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+    }
+    .trip-nav a:hover,.trip-nav a:focus-visible{background:#eaf3ed;color:var(--sea-dark);transform:none;outline:2px solid #9dc6b4;outline-offset:1px}
+    .trip-nav a.active{background:var(--sea-dark);color:#fff;box-shadow:0 3px 9px #155d6730}
+    html{scroll-padding-top:86px}
+    section[id],#journey{scroll-margin-top:86px}
+    @media(max-width:760px){
+      .trip-nav{top:5px;width:calc(100% - 20px);grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;margin-bottom:14px;border-radius:15px}
+      .trip-nav a{min-height:37px;padding:7px 4px;font-size:.7rem;border-radius:9px}
+      html{scroll-padding-top:112px}
+      section[id],#journey{scroll-margin-top:112px}
+    }
+    @media(max-width:360px){
+      .trip-nav{width:calc(100% - 14px);gap:4px;padding:5px}
+      .trip-nav a{font-size:.65rem;min-height:35px}
+    }
+    @media(prefers-reduced-motion:reduce){.trip-nav a{transition:none}}
+
   </style>
 </head>
 <body>
@@ -824,7 +856,7 @@
         if (!target) return;
         event.preventDefault();
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const offset = window.innerWidth <= 760 ? 100 : 112;
+        const offset = window.innerWidth <= 760 ? 112 : 86;
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
         if (history.replaceState) history.replaceState(null, "", link.getAttribute("href"));
