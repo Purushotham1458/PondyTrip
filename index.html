@@ -981,7 +981,7 @@
     updateProgress();
 
     const navLinks = [...document.querySelectorAll(".trip-nav a")];
-    const navSections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    const navSections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean).sort((a, b) => a.offsetTop - b.offsetTop);
     // Handle section navigation with a consistent offset beneath the sticky pill.
     navLinks.forEach((link) => {
       link.addEventListener("click", (event) => {
