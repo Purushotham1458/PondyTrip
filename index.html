@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7f0">
   <meta name="description" content="A two-day Pondicherry escape with friends, December 19–20, 2026.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23155d67'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='34' fill='%23fffefa'%3EP%3C/text%3E%3C/svg%3E">
   <title>Pondy, Together — Two Days by the Sea</title>
   <style>
     :root{--ink:#182c37;--muted:#64757a;--sea:#14777f;--sea-dark:#155d67;--coral:#e2735a;--cream:#faf7f0;--paper:#fffefa;--line:#e7e4da;--sand:#efe9da;--sun:#f5c65e;--sky:#9ed0db;--serif:Georgia,'Times New Roman',serif;--sans:Inter,'Aptos',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -40,6 +41,70 @@
     .villa-contact a.map-link:hover{color:#263a39!important}
     .quote-section{background:linear-gradient(130deg,#fff0d5,#f4eefa 58%,#e5f2ef)}.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.quote-card{position:relative;overflow:hidden;min-height:195px;border-radius:16px;padding:23px;background:#fffdf8;border:1px solid #ffffff;box-shadow:0 12px 28px #38525a0c}.quote-card:nth-child(2){background:#e6f2ef}.quote-card:nth-child(3){background:#f5e6df}.quote-card:after{content:"“";position:absolute;right:12px;top:-23px;font:8rem/1 var(--serif);color:#1b5e5d12}.quote-index{font-size:.67rem;letter-spacing:.14em;color:var(--coral);font-weight:800}.quote-card blockquote{position:relative;z-index:1;margin:22px 0 0;font:500 1.35rem/1.25 var(--serif);letter-spacing:-.02em;max-width:290px}.quote-by{font-size:.65rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin-top:17px}
     @media(max-width:760px){.quote-grid{grid-template-columns:1fr}.quote-card{min-height:145px}.quote-card blockquote{margin-top:14px}}
+    body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    ::selection{background:#bfe3d8;color:var(--ink)}
+    :where(a,button,video):focus-visible{outline:3px solid #e8a75d;outline-offset:4px}
+    .topbar{position:relative}
+    .brand{text-decoration:none}
+    .toplink{padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55);transition:.2s ease}
+    .toplink:hover{border-color:#b7d2cb;background:#fff;transform:translateY(-1px)}
+    .hero{border:1px solid rgba(255,255,255,.72)}
+    .quickfacts{margin-top:-24px}
+    .section-head{margin-bottom:34px}
+    .section-head h2{text-wrap:balance}
+    .train-card,.spotlight,.place,.quote-card,.person-card,.summary-tile,.video-card,.villa-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+    .train-card:hover,.spotlight:hover,.place:hover,.quote-card:hover,.person-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px #29494b12}
+    .inspo-tile{box-shadow:0 12px 32px #1d3f3d12}
+    .inspo-tile img{filter:saturate(.92) contrast(1.02)}
+    .spotlight a{min-height:28px;align-items:center}
+    .video-card video{background:#10272a}
+    .closing-box{box-shadow:0 16px 38px #1d3f3d0a}
+    @media(min-width:761px){
+      .trains{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .train-card{padding:24px 22px}
+      .train-name{min-height:34px}
+      .people-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .quote-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .quote-card{min-height:210px}
+    }
+    @media(max-width:760px){
+      .topbar{height:58px}
+      .toplink{font-size:.72rem;padding:7px 9px}
+      .hero{min-height:610px;padding-top:40px}
+      .hero h1{margin-top:15px}
+      .hero-intro{font-size:.95rem;max-width:290px}
+      .illustration{height:49%;bottom:-1%}
+      .quickfacts{margin-top:-17px}
+      .section-head{margin-bottom:24px}
+      section{padding-top:54px;padding-bottom:54px}
+      .trains{gap:12px}
+      .train-card:hover,.spotlight:hover,.place:hover,.quote-card:hover,.person-card:hover{transform:none}
+      .person-card{min-height:64px}
+      .spotlight{min-height:154px}
+      .inspo-tile:after{inset:35% 0 0}
+      .closing-box{margin-inline:0}
+    }
+    @media(max-width:430px){
+      .wrap{width:calc(100% - 28px)}
+      .brand{font-size:1.12rem}
+      .toplink{max-width:130px;text-align:right}
+      .hero{min-height:570px;padding:36px 22px}
+      .hero h1{font-size:clamp(3.25rem,17vw,4.25rem)}
+      .hero-intro{max-width:260px}
+      .hero-stamp{right:5%;bottom:39%;width:68px;height:68px}
+      .illustration{height:47%;width:112%;right:-22%}
+      .quickfacts{padding:5px 12px}
+      .fact{grid-template-columns:100px 1fr;padding:10px 5px}
+      .fact-value{font-size:.92rem}
+      .fact-note{font-size:.68rem}
+      .section-head h2{font-size:2.25rem}
+      .group-summary{grid-template-columns:1fr}
+      .summary-tile:last-child{grid-column:auto}
+      .summary-tile{display:flex;align-items:center;justify-content:space-between;gap:15px}
+      .summary-tile b{font-size:1.35rem}
+      .summary-tile span{text-align:right}
+      .villa-card h3 br{display:none}
+    }
   </style>
 </head>
 <body>
