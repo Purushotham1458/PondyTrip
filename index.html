@@ -416,7 +416,7 @@ footer{color:#819397}footer .footer-mark{color:var(--teal)}.back-top{background:
       <div class="wrap"><div class="section-head"><div><div class="eyebrow">Plan the spend</div><h2>Trip budget,<br>at a glance.</h2></div><p>A simple group estimate for food, drinks, travel and the villa. Change the chart view to compare the split.</p></div>
         <div class="budget-layout">
           <article class="budget-overview"><div class="budget-kicker">ESTIMATED GROUP TOTAL</div><div class="budget-total">₹53,500</div><div class="budget-sub">Across the four planned expense heads</div>
-            <div class="budget-per-person"><span>Per person · 19 friends</span><strong>₹2,816</strong></div>
+            <div class="budget-per-person"><span id="budgetPerPersonLabel">Per person · 17 crew members</span><strong id="budgetPerPersonAmount">₹3,147.06</strong></div>
             <div class="budget-list"><div><span><i class="budget-dot food"></i>Food</span><strong>₹20,000</strong></div><div><span><i class="budget-dot drinks"></i>Alcohol</span><strong>₹14,000</strong></div><div><span><i class="budget-dot travel"></i>Travel · up &amp; down</span><strong>₹3,500</strong></div><div><span><i class="budget-dot villa"></i>Villa · 2 rooms</span><strong>₹16,000</strong></div></div>
             <p class="budget-footnote">Per-person amount is an equal-share estimate. Actual individual spend may vary.</p>
           </article>
@@ -570,6 +570,10 @@ footer{color:#819397}footer .footer-mark{color:var(--teal)}.back-top{background:
       document.getElementById("confirmedCount").textContent = confirmed.length;
       document.getElementById("listedTotal").textContent = money.format(total);
       const budgetTarget = 53500;
+      const crewCount = members.length;
+      const perPersonShare = crewCount > 0 ? budgetTarget / crewCount : 0;
+      document.getElementById("budgetPerPersonLabel").textContent = "Per person · " + crewCount + " crew members";
+      document.getElementById("budgetPerPersonAmount").textContent = new Intl.NumberFormat("en-IN", { style: "currency", currency: tripData.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(perPersonShare);
       const collectedPercent = Math.min(100, Math.round((total / budgetTarget) * 1000) / 10);
       const remainingAmount = Math.max(0, budgetTarget - total);
       document.getElementById("collectionAmount").textContent = money.format(total);
